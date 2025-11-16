@@ -1,0 +1,31 @@
+[
+    {
+        "id": 1,
+        "username": "burak",
+        "email": "burak@example.com",
+        "password": "123456"
+    },
+    {
+        "id": 2,
+        "username": "ayse",
+        "email": "ayse@example.com",
+        "password": "$2y$10$AbCde..."
+    },
+    {
+        "name": "Burak Ayd\u0131n",
+        "email": "burakaydin0440@gmail.com",
+        "password": "$2y$10$thq4Zx1r2qBlXUXbjpTTveebk86U.p6p27qgNm26ljKYh6.7pE9Ty"
+    },
+    {
+        "id": 1763042442,
+        "username": "bytrix.dev",
+        "email": "bytrix@gmaail.com",
+        "password": "$2y$10$FUfFpX7uU5k28.XzzNj.ye60q4Cn31\/aK78uehe9XnXrXEof04vp2"
+    },
+    {
+        "id": 5,
+        "username": "lkhg",
+        "email": "fovha@hotmail.com",
+        "password": "$2y$10$TXX7mvYqsJ1H1SQtu1kUZO5wL2yg4Wy1YIo5T6KIa6CTFZAC0jSO."
+    }
+]

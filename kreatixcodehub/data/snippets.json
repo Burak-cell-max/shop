@@ -1,0 +1,132 @@
+[
+    {
+        "id": 13,
+        "title": "ass",
+        "author": "Anonim",
+        "language": "python",
+        "code": "async function likeSnippet(event, snippetId) {\r\n    event.stopPropagation();\r\n    <?php if(!isset($_SESSION['user'])): ?>\r\n        showToast('Beğenmek için giriş yapmalısınız!', 'warning');\r\n        return;\r\n    <?php endif; ?>\r\n\r\n    const card = document.querySelector(`.snippet-card[data-id=\"${snippetId}\"]`);\r\n    const lc = card.querySelector('.like-count');\r\n    let likedSnippets = JSON.parse(localStorage.getItem('likedSnippets') || '[]');\r\n\r\n    if (!likedSnippets.includes(snippetId)) {\r\n        try {\r\n            const response = await fetch('like.php', {\r\n                method: 'POST',\r\n                headers: {\r\n                    'Content-Type': 'application/json',\r\n                    'X-CSRF-Token': csrfToken\r\n                },\r\n                body: JSON.stringify({ id: snippetId })\r\n            });\r\n\r\n            if (!response.ok) throw new Error('Sunucu hatası');\r\n            const data = await response.json();\r\n\r\n            if (data.success) {\r\n                likedSnippets.push(snippetId);\r\n                localStorage.setItem('likedSnippets', JSON.stringify(likedSnippets));\r\n                card.querySelector('.like-btn').classList.add('liked');\r\n                lc.textContent = data.likes;\r\n                showToast('Beğenildi! ❤️', 'success');\r\n            } else {\r\n                showToast('Beğenme başarısız!', 'error');\r\n            }\r\n        } catch (err) {\r\n            console.error(err);\r\n            showToast('Beğenme sırasında bir hata oluştu!', 'error');\r\n        }\r\n    } else {\r\n        showToast('Zaten beğendiniz!', 'info');\r\n    }\r\n}",
+        "likes": 0,
+        "views": 0,
+        "date": "2025-11-13"
+    },
+    {
+        "id": 1,
+        "title": "JavaScript Array Map Örneği",
+        "language": "javascript",
+        "code": "const numbers = [1, 2, 3, 4];\nconst doubled = numbers.map(num => num * 2);\nconsole.log(doubled); // [2, 4, 6, 8]",
+        "author": "KreatixUser",
+        "date": "2025-01-01",
+        "likes": 5,
+        "views": 120
+    },
+    {
+        "id": 2,
+        "title": "Python Fibonacci Fonksiyonu",
+        "language": "python",
+        "code": "def fibonacci(n):\n    if n <= 1:\n        return n\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n\nprint(fibonacci(10))  # 55",
+        "author": "CodeMaster",
+        "date": "2025-01-02",
+        "likes": 3,
+        "views": 80
+    },
+    {
+        "id": 3,
+        "title": "PHP Session Başlatma",
+        "language": "php",
+        "code": "<?php\nsession_start();\n$_SESSION['user'] = ['username' => 'testuser'];\necho 'Session başlatıldı!';\n?>",
+        "author": "PHPLover",
+        "date": "2025-01-03",
+        "likes": 2,
+        "views": 50
+    },
+    {
+        "id": 4,
+        "title": "CSS Flexbox Layout",
+        "language": "css",
+        "code": ".container {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    height: 100vh;\n}",
+        "author": "DesignGuru",
+        "date": "2025-01-04",
+        "likes": 7,
+        "views": 200
+    },
+    {
+        "id": 5,
+        "title": "HTML Temel Sayfa Yapısı",
+        "language": "html",
+        "code": "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Örnek Sayfa</title>\n</head>\n<body>\n    <h1>Merhaba Dünya!</h1>\n</body>\n</html>",
+        "author": "WebDev",
+        "date": "2025-01-05",
+        "likes": 4,
+        "views": 150
+    },
+    {
+        "id": 6,
+        "title": "SQL Kullanıcı Sorgusu",
+        "language": "sql",
+        "code": "SELECT * FROM users WHERE username = 'admin' AND active = 1;\n-- Bu sorgu aktif kullanıcıları getirir.",
+        "author": "DBExpert",
+        "date": "2025-01-06",
+        "likes": 6,
+        "views": 90
+    },
+    {
+        "id": 7,
+        "title": "Java String Manipülasyonu",
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        String str = \"Merhaba Dünya\";\n        System.out.println(str.toUpperCase()); // MERHABA DÜNYA\n    }\n}",
+        "author": "JavaGuru",
+        "date": "2025-01-07",
+        "likes": 8,
+        "views": 110
+    },
+    {
+        "id": 8,
+        "title": "C# LINQ Sorgusu",
+        "language": "csharp",
+        "code": "using System;\nusing System.Linq;\n\nclass Program {\n    static void Main() {\n        int[] numbers = { 1, 2, 3, 4, 5 };\n        var evenNumbers = numbers.Where(n => n % 2 == 0);\n        Console.WriteLine(string.Join(\", \", evenNumbers)); // 2, 4\n    }\n}",
+        "author": "CSharpPro",
+        "date": "2025-01-08",
+        "likes": 5,
+        "views": 75
+    },
+    {
+        "id": 9,
+        "title": "TypeScript Interface Örneği",
+        "language": "typescript",
+        "code": "interface User {\n    id: number;\n    name: string;\n    email: string;\n}\n\nconst user: User = {\n    id: 1,\n    name: \"John Doe\",\n    email: \"john@example.com\"\n};\nconsole.log(user);",
+        "author": "TSFan",
+        "date": "2025-01-09",
+        "likes": 9,
+        "views": 130
+    },
+    {
+        "id": 10,
+        "title": "Go HTTP Server",
+        "language": "go",
+        "code": "package main\n\nimport (\n    \"fmt\"\n    \"net/http\"\n)\n\nfunc handler(w http.ResponseWriter, r *http.Request) {\n    fmt.Fprintf(w, \"Merhaba, Dünya!\")\n}\n\nfunc main() {\n    http.HandleFunc(\"/\", handler)\n    http.ListenAndServe(\":8080\", nil)\n}",
+        "author": "GoDev",
+        "date": "2025-01-10",
+        "likes": 7,
+        "views": 100
+    },
+    {
+        "id": 11,
+        "title": "Rust Ownership Örneği",
+        "language": "rust",
+        "code": "fn main() {\n    let s1 = String::from(\"Merhaba\");\n    let s2 = s1; // Ownership s2'ye geçti\n    println!(\"{}\", s2); // s1 artık kullanılamaz\n}",
+        "author": "RustAce",
+        "date": "2025-01-11",
+        "likes": 4,
+        "views": 60
+    },
+    {
+        "id": 12,
+        "title": "Ruby Array İşlemleri",
+        "language": "ruby",
+        "code": "numbers = [1, 2, 3, 4, 5]\nsquared = numbers.map { |n| n ** 2 }\nputs squared.inspect # [1, 4, 9, 16, 25]",
+        "author": "RubyMaster",
+        "date": "2025-01-12",
+        "likes": 3,
+        "views": 85
+    }
+]
